@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANCHETEE: The Birthday Sid Forgot</title>
+<meta property="og:title" content="SANCHETEE: The Birthday Sid Forgot">
+<meta property="og:description" content="A film in four acts. Rated: extremely late.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#ffc83d;--red:#ff2e4d;--ink:#07060c}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#f4f1ea;font-family:'Trebuchet MS',system-ui,sans-serif;overflow-x:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px;position:relative}
+#intro{position:fixed;inset:0;background:#000;z-index:40;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;flex-direction:column}
+#intro .line{font-size:clamp(22px,6vw,44px);letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .8s;min-height:1.4em}
+#intro .line.on{opacity:1}
+#intro .hint{position:absolute;bottom:30px;font-size:13px;letter-spacing:.3em;color:#777}
+#intro.gone{opacity:0;pointer-events:none;transition:opacity 1.2s}
+.title{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(46px,14vw,150px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;background:linear-gradient(180deg,#fff 10%,var(--gold) 55%,#b9780a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(255,200,61,.35))}
+.glitch{animation:gl 3s infinite}
+@keyframes gl{0%,92%,100%{transform:none;text-shadow:none}93%{transform:translate(-4px,2px);text-shadow:4px 0 var(--red),-4px 0 #00e5ff}95%{transform:translate(5px,-2px);text-shadow:-4px 0 var(--red),4px 0 #00e5ff}97%{transform:translate(-2px,0)}}
+.tag{margin-top:22px;letter-spacing:.35em;text-transform:uppercase;color:#bbb;font-size:clamp(11px,3vw,15px)}
+.rating{display:inline-block;margin-top:26px;border:2px solid var(--gold);color:var(--gold);padding:6px 14px;letter-spacing:.2em;font-size:12px;transform:rotate(-3deg)}
+.btn{margin-top:28px;background:var(--gold);color:#000;border:0;padding:14px 26px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;font-size:14px;cursor:pointer;border-radius:4px;box-shadow:0 0 0 0 rgba(255,200,61,.6);animation:pulse 2s infinite}
+.btn:active{transform:scale(.96)}
+.btn.red{background:var(--red);color:#fff}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(255,200,61,0)}100%{box-shadow:0 0 0 0 rgba(255,200,61,0)}}
+.act{font-size:12px;letter-spacing:.5em;color:var(--red);margin-bottom:14px;text-transform:uppercase}
+h2{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(32px,9vw,72px);text-transform:uppercase;margin-bottom:16px}
+p.sub{max-width:560px;color:#cfcac0;line-height:1.55;font-size:clamp(15px,4vw,19px)}
+.big{font-family:Impact,sans-serif;font-size:clamp(70px,22vw,220px);color:var(--red);line-height:1;text-shadow:0 0 40px rgba(255,46,77,.5)}
+.counters{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.c{border:1px solid #333;background:#0f0d18;padding:12px 14px;min-width:78px;border-radius:6px}
+.c b{display:block;font-size:28px;color:var(--gold);font-family:Impact,sans-serif}
+.c span{font-size:10px;letter-spacing:.2em;color:#888;text-transform:uppercase}
+#boss{width:min(520px,100%);margin-top:18px}
+.hpwrap{background:#222;border:2px solid #444;height:22px;border-radius:12px;overflow:hidden}
+.hp{height:100%;width:100%;background:linear-gradient(90deg,var(--red),#ff8a3d);transition:width .4s}
+.hp.me{background:linear-gradient(90deg,#27d17a,#b6ff3d)}
+.lbl{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.15em;color:#aaa;margin:10px 0 4px;text-transform:uppercase}
+#log{min-height:54px;margin:14px 0;color:var(--gold);font-size:15px}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.moves button{background:#14111f;color:#fff;border:1px solid #3a3350;padding:14px 8px;border-radius:6px;font-size:14px;cursor:pointer}
+.moves button:active{background:#2a2145}
+.moves button:disabled{opacity:.4}
+.cards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:24px;max-width:900px}
+.card{width:min(260px,44vw);min-height:170px;perspective:800px;cursor:pointer}
+.card div{position:relative;width:100%;height:170px;transition:transform .6s;transform-style:preserve-3d}
+.card.flip div{transform:rotateY(180deg)}
+.card span{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:14px;border-radius:10px;font-size:15px;line-height:1.35}
+.card .f{background:linear-gradient(135deg,#1b1530,#0d0a18);border:1px solid var(--gold);color:var(--gold);font-family:Impact,sans-serif;font-size:22px;letter-spacing:.1em}
+.card .b{background:linear-gradient(135deg,var(--gold),#ff9a3d);color:#111;transform:rotateY(180deg);font-weight:700}
+.credits{font-size:14px;color:#999;line-height:2;letter-spacing:.1em}
+.credits em{color:var(--gold);font-style:normal}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.arc{max-width:640px;width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.tabs button{background:#14111f;color:#fff;border:1px solid #3a3350;padding:10px 14px;border-radius:20px;font-size:13px;cursor:pointer;letter-spacing:.08em}
+.tabs button.on{background:var(--gold);color:#000;border-color:var(--gold);font-weight:900}
+.gm{display:none}.gm.on{display:block}
+canvas.g{width:100%;max-width:420px;background:#0b0916;border:2px solid #3a3350;border-radius:10px;touch-action:none;display:block;margin:0 auto;box-shadow:0 0 30px rgba(120,80,255,.25)}
+.hud{margin:10px 0;color:var(--gold);letter-spacing:.15em;font-size:13px;min-height:1.4em}
+.grid{display:grid;gap:8px;margin:0 auto;max-width:360px}
+.mole{aspect-ratio:1;background:#14111f;border:2px solid #3a3350;border-radius:50%;font-size:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+.mem{aspect-ratio:1;background:#1b1530;border:1px solid var(--gold);border-radius:8px;font-size:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:transparent;user-select:none}
+.mem.up{color:#fff;background:#2a2145}.mem.done{color:#fff;background:#164d2e;border-color:#27d17a}
+</style></head><body>
+<canvas id="fx"></canvas>
+
+<div id="intro"><div class="line" id="il"></div><div class="hint">TAP TO BEGIN. SOUND OFF, DRAMA ON.</div></div>
+
+<section class="screen" id="s0">
+  <div class="tag">A Sid production</div>
+  <h1 class="title glitch" style="margin-top:18px">The Birthday<br>Sid Forgot</h1>
+  <div class="tag">Starring Sanchetee as: the one who deserved better</div>
+  <div class="rating">RATED: EXTREMELY LATE</div>
+  <button class="btn" onclick="document.getElementById('s1').scrollIntoView()">Watch the trailer</button>
+</section>
+
+<section class="screen" id="s1">
+  <div class="act">Act I: The Crime</div>
+  <h2>9 July.</h2>
+  <p class="sub">A normal day. A phone. A calendar. A man who should have known. He did not know.</p>
+  <div class="big" id="days">0</div>
+  <p class="sub" style="margin-top:6px">days late. And counting.</p>
+  <div class="counters" id="cnt"></div>
+</section>
+
+<section class="screen" id="s2">
+  <div class="act">Act II: The Reckoning</div>
+  <h2>Boss fight</h2>
+  <p class="sub">Face the Wrath of Sanchetee. Pick your apologies wisely. Some work. Some make it worse.</p>
+  <div id="boss">
+    <div class="lbl"><span>Sanchetee's Wrath</span><span id="bh">100</span></div>
+    <div class="hpwrap"><div class="hp" id="bhp"></div></div>
+    <div id="log">Your move, forgetful one.</div>
+    <div class="moves" id="mv"></div>
+    <div class="lbl"><span>Sid's will to live</span><span id="ph">60</span></div>
+    <div class="hpwrap"><div class="hp me" id="php"></div></div>
+  </div>
+</section>
+
+
+<section class="screen" id="arcade">
+  <div class="act">Bonus level</div>
+  <h2>The Arcade</h2>
+  <p class="sub">Four games. High scores save on this device. Beat them all for bragging rights over Sid.</p>
+  <div class="arc">
+   <div class="tabs" id="tabs"></div>
+   <div class="gm" id="g-flap"><canvas class="g" id="cf" width="360" height="520"></canvas><div class="hud" id="hf">Tap or press space to flap through the calendar gaps.</div><button class="btn" id="bf">Start</button></div>
+   <div class="gm" id="g-snake"><canvas class="g" id="cs" width="360" height="360"></canvas><div class="hud" id="hs">Swipe or use arrow keys. Eat the cakes.</div><button class="btn" id="bs">Start</button></div>
+   <div class="gm" id="g-whack"><div class="hud" id="hw">Whack the reminders Sid ignored. Skip the gifts (they are for you).</div><div class="grid" id="wg" style="grid-template-columns:repeat(3,1fr)"></div><button class="btn" id="bw">Start (20s)</button></div>
+   <div class="gm" id="g-mem"><div class="hud" id="hm">Match the pairs. Fewest moves wins.</div><div class="grid" id="mg" style="grid-template-columns:repeat(4,1fr)"></div><button class="btn" id="bm">New game</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s3">
+  <div class="act">Act III: The Compensation</div>
+  <h2>Pick a gift card</h2>
+  <p class="sub">Tap to flip. All are legally binding in the Court of Friendship.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="screen" id="s4">
+  <div class="act">Act IV: The Redemption</div>
+  <h2 style="color:var(--gold)">Happy belated birthday, Sanchetee.</h2>
+  <p class="sub">I forgot. That was my fault, fully. You are the kind of person who makes a day better just by being in it, and I should have said so on the day. So here it is, with extra drama to make up for the delay.</p>
+  <button class="btn red" id="party">Celebrate (loudly)</button>
+  <div class="credits" style="margin-top:46px">
+    DIRECTED BY <em>Sid</em><br>
+    SCRIPT SUPERVISOR <em>His calendar (fired)</em><br>
+    NEXT RELEASE <em id="nxt"></em><br>
+    NO BIRTHDAYS WERE FORGOTTEN IN THE MAKING OF THIS SEQUEL
+  </div>
+</section>
+
+<script>
+// intro
+const lines=["Some people remember birthdays.","Some set reminders.","And then, there is Sid.","9 July.","He forgot.","This is the story of how he tries to fix it."];
+const il=document.getElementById('il'),intro=document.getElementById('intro');
+let li=0,tm;
+function nxt(){ if(li>=lines.length){intro.classList.add('gone');return;} il.classList.remove('on'); setTimeout(()=>{il.textContent=lines[li++];il.classList.add('on');tm=setTimeout(nxt,li==5?1700:1900)},400);}
+intro.addEventListener('click',()=>{ if(!intro.dataset.s){intro.dataset.s=1;intro.querySelector('.hint').style.display='none';nxt();} else {clearTimeout(tm);nxt();} });
+
+// counters
+const now=new Date(), y=now.getFullYear();
+let bd=new Date(y,6,9); const lastBd = bd<=now?bd:new Date(y-1,6,9);
+const nextBd = bd>now?bd:new Date(y+1,6,9);
+function tick(){const d=new Date()-lastBd;const s=Math.floor(d/1000);
+ const parts=[["days",Math.floor(s/86400)],["hours",Math.floor(s/3600)%24],["mins",Math.floor(s/60)%60],["secs",s%60]];
+ document.getElementById('days').textContent=parts[0][1];
+ document.getElementById('cnt').innerHTML=parts.map(p=>`<div class="c"><b>${p[1]}</b><span>${p[0]}</span></div>`).join('');}
+tick();setInterval(tick,1000);
+const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nextBd.getDay()];
+document.getElementById('nxt').textContent=`${dn} 9 July ${nextBd.getFullYear()} (it is in the calendar now, twice)`;
+
+// boss fight
+let bh=100,ph=60,over=false;
+const moves=[
+ {n:"Heartfelt apology",d:[18,28],t:["It works a little. She narrows her eyes.","Genuine. Wrath drops."]},
+ {n:"Blame the calendar",d:[0,6],t:["She does not buy it. The calendar is innocent.","Weak. She is unimpressed."]},
+ {n:"Offer food",d:[22,34],t:["Critical hit. Snacks are a universal language.","Food was a strong choice."]},
+ {n:"Make a website",d:[14,24],t:["She sees the website. Slightly impressed. Slightly.","Extremely dramatic. It lands."]},
+ {n:"Say 'I was busy'",d:[-8,0],t:["Wrong move. Wrath increases.","She heals while you talk."]},
+ {n:"Compliment her taste",d:[10,20],t:["Accurate and effective.","It is true, so it counts."]}
+];
+const mv=document.getElementById('mv'),log=document.getElementById('log');
+moves.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.n;b.onclick=()=>play(i,b);mv.appendChild(b)});
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function play(i,b){ if(over)return; const m=moves[i]; const dmg=Math.round(m.d[0]+Math.random()*(m.d[1]-m.d[0]));
+ bh=Math.max(0,Math.min(100,bh-dmg));
+ let msg=`${m.n}: ${pick(m.t)} (${dmg>=0?'-':'+'}${Math.abs(dmg)})`;
+ if(bh>0){const hit=Math.round(6+Math.random()*10);ph=Math.max(0,ph-hit);msg+=` She fires back: "${pick(["You forgot MY birthday.","Not even a text?","I remember yours.","Wow."])}" (-${hit} you)`;document.getElementById('boss').classList.remove('shake');void document.getElementById('boss').offsetWidth;document.getElementById('boss').classList.add('shake');}
+ upd(); log.textContent=msg;
+ if(bh<=0){over=true;log.textContent="VICTORY. Sanchetee has accepted the apology. Cake is still owed.";confetti();end()}
+ else if(ph<=0){over=true;log.textContent="Defeated. But she let you respawn, because she is kind. Tap Replay.";end()}
+}
+function upd(){bhp.style.width=bh+'%';php.style.width=ph+'%';document.getElementById('bh').textContent=bh;document.getElementById('ph').textContent=ph}
+function end(){mv.querySelectorAll('button').forEach(x=>x.disabled=true);const r=document.createElement('button');r.className='btn';r.textContent='Replay';r.onclick=()=>{bh=100;ph=60;over=false;upd();log.textContent='Round two. Fight.';mv.querySelectorAll('button').forEach(x=>x.disabled=false);r.remove()};mv.after(r)}
+const bhp=document.getElementById('bhp'),php=document.getElementById('php');upd();
+
+// cards
+const prizes=["One (1) dinner of your choice. Sid pays. No arguing.","A full playlist built for you. Terms: it has to be good.","The right to say 'I told you so' once, any topic, any time.","One free pass to bring up this incident whenever you need leverage.","A very large, very late slice of cake. Delivered.","A coupon for a whole second birthday. Redeemable this year."];
+document.getElementById('cards').innerHTML=prizes.map(p=>`<div class="card" onclick="this.classList.toggle('flip')"><div><span class="f">TAP ME</span><span class="b">${p}</span></div></div>`).join('');
+
+// confetti
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function confetti(){for(let i=0;i<220;i++)P.push({x:innerWidth/2,y:innerHeight*0.6,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,r:Math.random()*6+3,c:`hsl(${Math.random()*360},95%,60%)`,l:140+Math.random()*80})}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*1.6)});requestAnimationFrame(loop)}loop();
+document.getElementById('party').onclick=()=>{confetti();setTimeout(confetti,400);setTimeout(confetti,900)};
+
+// ARCADE
+const HS=(k,v)=>{const o=+localStorage.getItem(k)||0;if(v!==undefined&&v>o){localStorage.setItem(k,v);return v}return o};
+const tabsEl=document.getElementById('tabs');
+[["flap","Flappy Cake"],["snake","Snake"],["whack","Whack-a-Reminder"],["mem","Memory"]].forEach(([id,n],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(id,b);tabsEl.appendChild(b);if(!i)b.classList.add('on')});
+function show(id,b){stopAll();document.querySelectorAll('.gm').forEach(g=>g.classList.remove('on'));document.getElementById('g-'+id).classList.add('on');tabsEl.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+document.getElementById('g-flap').classList.add('on');
+function stopAll(){fl.run=false;sn.run=false;wh.run=false}
+// Flappy
+const cf=document.getElementById('cf'),f=cf.getContext('2d');const fl={run:false};
+function flStart(){Object.assign(fl,{run:true,y:260,v:0,p:[],t:0,s:0,dead:false});document.getElementById('bf').style.display='none';requestAnimationFrame(flLoop)}
+function flap(){if(fl.run)fl.v=-6.2}
+cf.addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&fl.run){e.preventDefault();flap()}});
+function flLoop(){if(!fl.run)return;fl.t++;fl.v+=.38;fl.y+=fl.v;
+ if(fl.t%90===1)fl.p.push({x:360,g:120+Math.random()*220,d:false});
+ fl.p.forEach(p=>{p.x-=2.6;if(!p.d&&p.x<60){p.d=true;fl.s++}});fl.p=fl.p.filter(p=>p.x>-60);
+ let hit=fl.y<10||fl.y>505;fl.p.forEach(p=>{if(p.x<92&&p.x+50>58&&(fl.y<p.g-62||fl.y>p.g+62))hit=true});
+ f.fillStyle='#0b0916';f.fillRect(0,0,360,520);
+ for(let i=0;i<30;i++){f.fillStyle='rgba(255,255,255,.4)';f.fillRect((i*97+fl.t*.5)%360,(i*53)%520,2,2)}
+ fl.p.forEach(p=>{f.fillStyle='#ff2e4d';f.fillRect(p.x,0,50,p.g-62);f.fillRect(p.x,p.g+62,50,520);f.fillStyle='#fff';f.font='11px sans-serif';f.fillText('9 JULY',p.x+4,p.g-70)});
+ f.font='32px serif';f.fillText('🎂',60,fl.y+12);f.fillStyle='#ffc83d';f.font='bold 28px Impact,sans-serif';f.fillText(fl.s,170,48);
+ if(hit){fl.run=false;const b=HS('hs_flap',fl.s);document.getElementById('hf').textContent=`Crashed into a date. Score ${fl.s}. Best ${b}.`;const bt=document.getElementById('bf');bt.style.display='';bt.textContent='Retry';return}
+ requestAnimationFrame(flLoop)}
+document.getElementById('bf').onclick=flStart;
+// Snake
+const cs=document.getElementById('cs'),s=cs.getContext('2d');const sn={run:false};const N=18,Z=20;
+function snStart(){Object.assign(sn,{run:true,b:[{x:9,y:9},{x:8,y:9},{x:7,y:9}],d:{x:1,y:0},nd:{x:1,y:0},sc:0,food:null});snFood();document.getElementById('bs').style.display='none';clearInterval(sn.iv);sn.iv=setInterval(snTick,115)}
+function snFood(){do{sn.food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}while(sn.b.some(c=>c.x==sn.food.x&&c.y==sn.food.y))}
+function snDir(x,y){if(x!==-sn.d.x||y!==-sn.d.y)sn.nd={x,y}}
+addEventListener('keydown',e=>{if(!sn.run)return;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();snDir(...m)}});
+let tx,ty;cs.addEventListener('pointerdown',e=>{tx=e.clientX;ty=e.clientY});
+cs.addEventListener('pointerup',e=>{const dx=e.clientX-tx,dy=e.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<15)return;Math.abs(dx)>Math.abs(dy)?snDir(Math.sign(dx),0):snDir(0,Math.sign(dy))});
+function snTick(){if(!sn.run){clearInterval(sn.iv);return}sn.d=sn.nd;const h={x:sn.b[0].x+sn.d.x,y:sn.b[0].y+sn.d.y};
+ if(h.x<0||h.y<0||h.x>=N||h.y>=N||sn.b.some(c=>c.x==h.x&&c.y==h.y)){sn.run=false;const b=HS('hs_snake',sn.sc);document.getElementById('hs').textContent=`Game over. Cakes ${sn.sc}. Best ${b}.`;const bt=document.getElementById('bs');bt.style.display='';bt.textContent='Retry';return}
+ sn.b.unshift(h);if(h.x==sn.food.x&&h.y==sn.food.y){sn.sc++;snFood();document.getElementById('hs').textContent='Cakes: '+sn.sc}else sn.b.pop();
+ s.fillStyle='#0b0916';s.fillRect(0,0,360,360);s.font='18px serif';s.fillText('🍰',sn.food.x*Z+1,sn.food.y*Z+16);
+ sn.b.forEach((c,i)=>{s.fillStyle=i?'#27d17a':'#b6ff3d';s.fillRect(c.x*Z+1,c.y*Z+1,Z-2,Z-2)})}
+document.getElementById('bs').onclick=snStart;
+// Whack
+const wh={run:false};const wg=document.getElementById('wg');
+for(let i=0;i<9;i++){const d=document.createElement('div');d.className='mole';d.onclick=()=>wk(i,d);wg.appendChild(d)}
+const mo=[...wg.children];
+function wk(i,d){if(!wh.run||!d.dataset.k)return;if(d.dataset.k==='bad'){wh.sc++}else{wh.sc=Math.max(0,wh.sc-3)}d.textContent='';d.dataset.k='';document.getElementById('hw').textContent=`Score ${wh.sc}  |  ${wh.t}s`}
+function whStart(){wh.run=true;wh.sc=0;wh.t=20;document.getElementById('bw').style.display='none';clearInterval(wh.iv);clearInterval(wh.sp);
+ wh.iv=setInterval(()=>{wh.t--;document.getElementById('hw').textContent=`Score ${wh.sc}  |  ${wh.t}s`;if(wh.t<=0){wh.run=false;clearInterval(wh.iv);clearInterval(wh.sp);mo.forEach(m=>{m.textContent='';m.dataset.k=''});const b=HS('hs_whack',wh.sc);document.getElementById('hw').textContent=`Time. Score ${wh.sc}. Best ${b}.`;const bt=document.getElementById('bw');bt.style.display='';bt.textContent='Again'}},1000);
+ wh.sp=setInterval(()=>{const d=mo[Math.floor(Math.random()*9)];if(d.dataset.k)return;const bad=Math.random()<.72;d.dataset.k=bad?'bad':'gift';d.textContent=bad?'⏰':'🎁';setTimeout(()=>{d.textContent='';d.dataset.k=''},750)},520)}
+document.getElementById('bw').onclick=whStart;
+// Memory
+const mg=document.getElementById('mg');let mm;
+function memNew(){const e=['🎂','🎮','🍰','🎁','🎈','🕹️','🎉','⏰'];const a=[...e,...e].sort(()=>Math.random()-.5);mg.innerHTML='';mm={f:[],mv:0,ok:0,lock:false};
+ a.forEach(x=>{const c=document.createElement('div');c.className='mem';c.textContent=x;c.onclick=()=>{if(mm.lock||c.classList.contains('up')||c.classList.contains('done'))return;c.classList.add('up');mm.f.push(c);if(mm.f.length==2){mm.mv++;const[p,q]=mm.f;mm.f=[];if(p.textContent==q.textContent){p.className=q.className='mem done';mm.ok++;if(mm.ok==8){const b=HS('hs_mem_inv',100-mm.mv);document.getElementById('hm').textContent=`Cleared in ${mm.mv} moves. Best ${100-b} moves.`;confetti()}}else{mm.lock=true;setTimeout(()=>{p.classList.remove('up');q.classList.remove('up');mm.lock=false},700)}}
+  if(mm.ok<8)document.getElementById('hm').textContent='Moves: '+mm.mv};mg.appendChild(c)})}
+document.getElementById('bm').onclick=memNew;memNew();
+</script></body></html>
